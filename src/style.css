@@ -236,32 +236,127 @@ dialog form { text-align: right; }
 
 .conversation-image { display: block; width: 100%; max-height: 265px; object-fit: contain; background: #fff; border: 1px solid var(--line); }
 
-.subway-panel { position: relative; isolation: isolate; width: 100%; aspect-ratio: 360 / 224; overflow: hidden; border: 1px solid #aeb2a5; background: #fcfbf3; color: #22251f; }
-.subway-label { position: absolute; top: 10px; left: 11px; z-index: 1; text-transform: uppercase; font-size: .68rem; letter-spacing: .08em; }
-.subway-ink { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
-.subway-ink .subway-machine { fill: #fcfbf3; }
-.subway-ink .subway-fine { stroke-width: 1.15; }
-.subway-arm { stroke-width: 3px; }
-.subway-reader, .subway-ticket { position: absolute; transform: translate(-50%, -50%); padding: 0; border: 1px solid #252823; color: #22251f; }
-.subway-reader { z-index: 2; min-width: 47px; min-height: 33px; padding: 3px 5px; background: #fcfbf3; border-style: dashed; font: 700 clamp(.56rem, 2.35vw, .66rem) var(--mono); }
-.subway-reader:hover:not(:disabled) { border-style: solid; background: #e3e6d9; }
-.subway-reader:disabled { opacity: .57; }
-.subway-ticket { z-index: 3; display: flex; align-items: center; justify-content: space-around; gap: 4px; width: 13%; min-width: 37px; aspect-ratio: 1.55; border: 1.6px solid #22251f; border-radius: 3px; background: #f8f6e8; font: 700 .8rem var(--mono); box-shadow: 1px 2px #3c3e32; touch-action: none; cursor: grab; }
+/* The subway scene is framed like the other CAPTCHA tiles, with a wider view for the controls. */
+.challenge:has(.subway-game) { width: min(100%, 565px); }
+.subway-panel {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border: 1px solid #45594e;
+  background: #a9b9a9;
+}
+.metro-scene { display: block; width: 100%; height: 100%; }
+.subway-label {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 1px solid #879c8f;
+  background: #2b443a;
+  color: #fff8de;
+  font-size: clamp(.54rem, 1.8vw, .68rem);
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+.subway-label i, .subway-status i { flex: none; width: 6px; height: 6px; background: #83c4a8; }
+.subway-reader, .subway-ticket { position: absolute; transform: translate(-50%, -50%); }
+.subway-reader {
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  min-width: 48px;
+  min-height: 34px;
+  padding: 3px 7px;
+  border: 1px solid #233f34;
+  border-radius: 4px;
+  background: #29483c;
+  box-shadow: 0 2px #172d25, inset 0 1px #50786b;
+  color: #d8f0dc;
+  font: 700 clamp(.55rem, 1.7vw, .68rem) var(--mono);
+  letter-spacing: .035em;
+}
+.subway-reader[data-reader="insert"] { background: #33463b; color: #fae5af; border-color: #23372f; }
+.subway-reader:hover:not(:disabled), .subway-reader.targeted { color: #102b23; background: #c4ebd0; box-shadow: 0 2px #233f34, 0 0 0 3px #e4f3da80; }
+.subway-reader:focus-visible, .subway-ticket:focus-visible { outline-color: #fff2bd; }
+.subway-reader:disabled { filter: saturate(.45); }
+.metro-slot { width: 28px; height: 5px; background: #122c23; border: 1px solid #a29769; border-radius: 2px; }
+
+.subway-ticket {
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 16%;
+  min-width: 48px;
+  aspect-ratio: 1.64;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+  cursor: grab;
+}
+.metro-fare-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  align-items: center;
+  gap: 2px 4px;
+  border: 1px solid #765321;
+  border-radius: 4px;
+  padding: 3px 4px;
+  transform: rotate(-10deg);
+  background: #e5bf73;
+  box-shadow: 0 2px #795827, inset 0 0 0 1px #f2d995;
+  color: #302817;
+  font: 700 clamp(.41rem, 1.27vw, .64rem) var(--mono);
+  line-height: 1;
+  text-align: left;
+  text-transform: uppercase;
+}
+.metro-fare-card b { grid-row: span 2; display: grid; place-items: center; padding: 3px; background: #3d584b; color: #f6e2ae; font-size: 1.2em; }
+.metro-fare-card i { width: 90%; height: 5px; background: repeating-linear-gradient(90deg, #5a471f 0 1px, transparent 1px 3px); }
+.metro-hand { position: absolute; inset: 43% auto auto 10%; width: 170%; max-width: none; overflow: visible; pointer-events: none; }
 .subway-game[data-trip-phase="boarding"] .subway-ticket,
-.subway-game[data-trip-phase="cleared"] .subway-ticket { transition: left .3s ease, top .3s ease, opacity .3s ease; }
-.subway-ticket i { width: 27%; height: 38%; border-block: 1px solid #22251f; }
-.subway-ticket.dragging { transition: none; cursor: grabbing; pointer-events: none; }
-.subway-ticket.returned { cursor: pointer; outline: 1px dashed #22251f; outline-offset: 4px; animation: return-ticket .32s ease both; }
+.subway-game[data-trip-phase="cleared"] .subway-ticket { transition: left .34s ease, top .34s ease, opacity .32s ease; }
+.subway-ticket.dragging { cursor: grabbing; pointer-events: none; }
+.subway-ticket.returned { cursor: pointer; outline: 1px dashed #fbf1ba; outline-offset: 5px; animation: metro-return .35s ease both; }
 .subway-ticket.retained { opacity: 0; }
-.subway-status { min-height: 2em; }
-.subway-motion-lines { animation: train-lines .44s linear 5; }
-.subway-train { animation: train-pass 2.05s ease-in-out both; }
-.subway-route-dot { fill: #22251f; animation: train-route 2.05s linear both; }
-@keyframes return-ticket { from { opacity: 0; transform: translate(-150%, -25%); } to { opacity: 1; transform: translate(-50%, -50%); } }
-@keyframes train-lines { from { transform: translateX(0); } to { transform: translateX(-55px); } }
-@keyframes train-pass { 0% { transform: translateX(-118px); } 24% { transform: translateX(0); } 52% { transform: translate(3px, -2px); } 76% { transform: translateX(6px); } 100% { transform: translateX(360px); } }
-@keyframes train-route { to { transform: translateX(202px); } }
+
+.subway-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px solid #aab8a8;
+  border-top: 0;
+  color: #344c41;
+  background: #e9eee2;
+  font-size: .8rem;
+}
+.subway-status i { background: #7c9785; }
+.subway-status.open i { background: #298757; }
+.subway-status.rejected { background: #f0e5d0; color: #614726; }
+.subway-status.rejected i { background: #b27838; }
+.metro-lamp { fill: #d4a152; }
+.metro-lamp.open { fill: #a5ffb3; }
+.metro-door { fill: #75aa9b; fill-opacity: .52; stroke: #335d52; stroke-width: 2; transition: transform .38s ease, opacity .24s; }
+.metro-doors.open .left { transform: translateX(-64px) scaleX(.97); opacity: 0; }
+.metro-doors.open .right { transform: translateX(64px); opacity: 0; }
+.metro-tunnel { animation: metro-travel 2.2s ease-in-out both; }
+@keyframes metro-return { from { opacity: 0; transform: translate(-77%, -75%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes metro-travel { from { transform: translateX(-380px); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .subway-train, .subway-motion-lines, .subway-route-dot { animation: none; }
-  .subway-game .subway-ticket { transition: none !important; }
+  .metro-tunnel { animation: none; }
+  .subway-game[data-trip-phase] .subway-ticket, .metro-door { transition: none; }
 }
