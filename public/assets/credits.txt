@@ -89,3 +89,28 @@ Final prompt:
 Use case: background-extraction. Edit target: attached photograph of Dario. Remove the entire dark background and all gray rectangles, output a clean photorealistic head and shoulders cutout on genuine transparent alpha. Preserve his exact face, hair, glasses, expression, clothing and original colors. Do not redraw or stylize the person. Tight portrait crop around hair, head and shoulders with small transparent margin. Keep complete hair and ears. No added shadows, no text, no scenery. Asset will be layered behind a grassy hill in a web desktop.
 
 The Bliss wallpaper is rendered as a background and a grass foreground using a shared SVG coordinate system and a hill-contour clipping path; the portrait sits between these layers.
+
+Role question refresh — 2026-12-06
+All six images are transparent WebP portraits. Background extraction and portrait preparation use built-in image_gen, followed by local resizing/compression. These are edited derivatives, not untouched official renders. Original character and artwork rights remain with their respective owners; source availability does not imply an open license.
+role-lara.webp — Lara Croft, Tomb Raider © the Tomb Raider rights holders / Crystal Dynamics; Legacy of Atlantis announced-game promotional artwork, edited to a transparent portrait.
+https://www.playtombraider.com/en-us/news/articles/meet-lara-croft
+https://images.ctfassets.net/er9ta1axz3q5/7uB1s40izvAybK0iM0mW06/c19c1749665f93bf8f5d164be365897d/atlantis_key_art-740.jpg?w=1200
+role-tifa.webp — Tifa Lockhart, Final Fantasy VII Revelation © Square Enix; September 2026 official screenshot 02_Tifa_re2_FIX.png, edited to a transparent portrait.
+https://press.na.square-enix.com/FINAL-FANTASY-VII-REVELATION-RELEASES-APRIL-8-2027-ON-PHYSICAL-AND-DIG
+role-chunli.webp — Chun-Li, Street Fighter 6 © Capcom; gameplay character render from Red Bull's character guide.
+https://www.redbull.com/int-en/chun-li-character-guide-street-fighter-6
+https://img.redbull.com/images/q_auto,f_auto/redbullcom/2023/6/28/ghnjypclhheox8fpvqjg/sf6-chun-li-st-mk
+role-furina.webp — Furina, Genshin Impact © miHoYo / HoYoverse; character announcement artwork reproduced by Xiaomi Game Center.
+https://game.xiaomi.com/viewpoint/1359077112_1695700319767_100
+https://pic.kts.g.mi.com/8fea9c59b4d020520f2a21777ea78fcb2599849424780626303.png
+role-elysia.webp — Elysia (Miss Pink Elf), Honkai Impact 3rd © miHoYo / HoYoverse; game artwork hosted by the community wiki.
+https://honkaiimpact3.fandom.com/wiki/Elysia
+https://static.wikia.nocookie.net/honkaiimpact3_gamepedia_en/images/7/72/Miss_Pink_Elf%E2%99%AA_%28Thumbnail%29.png/revision/latest?cb=20240211091457
+role-firefly.webp — Firefly, Honkai: Star Rail © miHoYo / HoYoverse; in-game portrait reproduced by Sportskeeda.
+https://www.sportskeeda.com/esports/news-honkai-star-rail-2-3-drip-marketing-reveals-firefly-new-upcoming-character
+https://staticg.sportskeeda.com/editor/2024/04/065fd-17138491714688-1920.jpg?w=720
+Selection rationale and scope: role-selection-2026-12-06.txt.
+
+buyer-alice.webp — Alice Huang (Huang Le). Source photograph: AFPTV / CTI / AFP, reproduced by CNA; caption identifies Alice Huang on the right at the May 22, 2025 Taipei dinner.
+https://www.channelnewsasia.com/world/nvidia-alice-huang-spying-jensen-6535566
+Portrait treatment: buyer-alice.webp is an image_gen-edited crop of the cited source photograph, not the untouched AFP original. No private relationship allegations are used in the interface.

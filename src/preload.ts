@@ -1,14 +1,15 @@
 import { asset } from './game';
+import { characters } from './characters';
 
 // Includes the replacement GPU tile; the second challenge is drawn inline as SVG.
 export const priorityImages = [
   'gpu', 'potato', 'server', 'calculator', 'toaster', 'mouse', 'mug', 'gpu2', 'duck', 'gpu3',
-  'buyer-taylor', 'buyer-fan', 'buyer-rihanna', 'buyer-zhang', 'buyer-beyonce', 'buyer-emma',
+  'buyer-taylor', 'buyer-fan', 'buyer-rihanna', 'buyer-alice', 'buyer-beyonce', 'buyer-emma',
 ].map(name => `${name}.webp`);
 export const laterImages = [
-  'how-are-you', 'liang-muscle', 'liang', 'role-jeanne', 'role-ningguang', 'role-camilla',
-  'role-katalina', 'role-titania', 'role-himeko', 'dario-approval',
-].map(name => `${name}.webp`);
+  'how-are-you.webp', 'liang-muscle.webp', 'liang.webp',
+  ...characters.map(character => `role-${character.id}.webp`), 'dario-approval.webp',
+];
 
 // Retain decoded images and share in-flight work across StrictMode mounts and retries.
 const cache = new Map<string, Promise<boolean>>();

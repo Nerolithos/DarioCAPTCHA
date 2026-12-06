@@ -1,0 +1,40 @@
+角色题选材记录 — 2026-12-06
+
+口径：按游戏开发商来源区分中国开发商与海外开发商，不按角色剧情国籍。
+没有统一、实时且覆盖全球全部游戏的“女性角色知名度前三”排行榜。
+本次是有来源支持的六位高辨识度角色选集，不声称为官方全网排名。
+海外组三位按跨代辨识度与媒体/玩家榜单筛选，不给三人排先后。
+中国组参考 2025-08 TapTap 女角色应援投票前三，并参考后续人气资料。
+
+海外开发商
+Lara Croft / 劳拉·克劳馥 — Tomb Raider — Core Design / Crystal Dynamics（英国起源、后由美国工作室开发）
+Tifa Lockhart / 蒂法·洛克哈特 — Final Fantasy VII — Square / Square Enix（日本）
+Chun-Li / 春丽 — Street Fighter — Capcom（日本）；剧情中的中国国籍不影响分组。
+
+中国开发商
+Furina / 芙宁娜 — Genshin Impact / 原神 — miHoYo
+Elysia / 爱莉希雅 — Honkai Impact 3rd / 崩坏3 — miHoYo
+Firefly / 流萤 — Honkai: Star Rail / 崩坏：星穹铁道 — miHoYo
+
+人气依据与限制
+- BAFTA 2024-04-04 官方玩家调查（4,000+ 参与者）：劳拉获“最具标志性游戏角色”第一；这不是 2026 实时榜。
+  https://www.bafta.org/media-centre/press-releases/lara-croft-crowned-most-iconic-video-games-character-of-all-time-according-to-bafta-poll/
+- Ranker 女性游戏角色玩家榜及说明：涵盖劳拉、蒂法和春丽；投票为网站自选样本，不代表全体玩家。
+  https://www.ranker.com/list/list-of-female-video-game-characters/video-game-info
+- GamesRadar 2026 报道 Famitsu 玩家调查中蒂法排名第三（全体角色）；不与其他调查直接合并计算。
+  https://www.gamesradar.com/games/final-fantasy/ahead-of-final-fantasy-7-revelation-tifa-and-cloud-are-as-popular-as-ever-in-japan-with-new-survey-placing-them-above-link-pikachu-and-more/
+- Pocket Tactics 2025-08-14 对 TapTap 投票进行中的报道：前三为芙宁娜、爱莉希雅、流萤。报道将 Elysia 写作 Alicia；以角色作品及中文名核对。
+  https://www.pockettactics.com/genshin-impact/taptap-popularity-poll
+- TapTap 社区 2025-08-16 结果回顾：同样列芙宁娜、爱莉希雅、流萤为前三。此为用户回顾，不冒充主办方统计。
+  https://www.taptap.cn/moment/705830304484426867
+- TapTap 2025 年度“最受玩家喜爱女角色·流萤”页面提供后续人气佐证，与上述八月投票是不同活动。
+  https://www.taptap.cn/collection/game?id=2025-taptap-%E6%9C%80%E5%8F%97%E7%8E%A9%E5%AE%B6%E5%96%9C%E7%88%B1%E5%A5%B3%E8%A7%92%E8%89%B2-%E6%B5%81%E8%90%A4-161422906614
+
+游戏行为
+三个中国开发商角色 triggers=true；其余三个 false。
+同一题选择多位命中角色也只增加一次命中，总评分仍为九项。
+六张图在 public/assets/role-*.webp，均为 480 × 480、WebP 格式。
+图片来源和权利归属见 credits.txt。使用内置 image_gen 基于来源图片制作透明头像，属于经 AI 处理的衍生图，并非未经修改的官方原图。
+
+造型版本：劳拉为已公布的 Legacy of Atlantis；蒂法为已公布的 Final Fantasy VII Revelation；春丽为 Street Fighter 6。未来游戏宣传形象不等同于已发售版本。
+透明处理提示词见 role-image-prompts.txt。

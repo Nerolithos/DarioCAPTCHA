@@ -80,7 +80,8 @@ function DesktopLandscape() {
         {(['left', 'right'] as const).map(side => <g key={side} clipPath={`url(#watching-${side})`}>
           <rect x={side === 'left' ? 409 : 443} y="314" width="15" height="11" fill="url(#eye-white)" />
           <g className="watching-iris"><g clipPath={`url(#iris-${side})`}>
-            <image href={asset('dario-peeking.webp')} x="345" y="238" width="180" height="177" />
+            {/* Reuse the larger right iris for both eyes, preserving identical texture and size. */}
+            <image href={asset('dario-peeking.webp')} x="345" y="238" width="180" height="177" transform={side === 'left' ? 'translate(-33.3 1.2)' : undefined} />
           </g></g>
         </g>)}
       </g>

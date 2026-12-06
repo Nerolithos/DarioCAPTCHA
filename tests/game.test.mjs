@@ -65,3 +65,12 @@ test('preloader decodes, deduplicates, limits concurrency and retries failures',
   assert.equal(calls.get('/assets/a'), 1);
   assert.equal(calls.get('/assets/broken'), 2);
 });
+
+test('role question has three characters per developer origin and preloads exactly the displayed roster', async () => {
+  const { characters } = await moduleFrom('src/characters.ts');
+  assert.equal(characters.length, 6);
+  assert.equal(new Set(characters.map(character => character.id)).size, 6);
+  assert.deepEqual(characters.filter(character => character.triggers).map(character => character.id).sort(), ['elysia', 'firefly', 'furina']);
+  assert.deepEqual(characters.filter(character => !character.triggers).map(character => character.id).sort(), ['chunli', 'lara', 'tifa']);
+  assert.deepEqual(images.laterImages.filter(file => file.startsWith('role-')), characters.map(character => `role-${character.id}.webp`));
+});

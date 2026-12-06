@@ -1,0 +1,22 @@
+Tool: built-in image_gen, transparent_background=true.
+Final assets: role-*.webp (480 x 480, alpha preserved).
+These portraits are AI-edited derivatives of the source artwork documented in credits.txt.
+
+lara:
+Use case: background-extraction. Edit target: supplied official/promotional image of Lara Croft from Tomb Raider: Legacy of Atlantis. Remove ALL scenery, decorative background, logos and text, leaving ONLY the existing character on genuine transparent alpha. Preserve the exact character identity, face, expression, hair, costume, pose, proportions and original game rendering style. Do not redesign, beautify, restyle, or add effects. Use a clean head-and-upper-torso portrait crop from this image, centered, with enough transparent margin to avoid cutting hair or face; exclude outstretched weapons from the portrait crop if outside shoulders. No new objects, no painted background, no drop shadow. This is a character identification tile; keep fidelity to the original image.
+
+furina:
+Use case: background-extraction. Edit target: supplied official/promotional image of Furina from Genshin Impact. Remove ALL scenery, decorative background, logos and text, leaving ONLY the existing character on genuine transparent alpha. Preserve the exact character identity, face, expression, hair, costume, pose, proportions and original game rendering style. Do not redesign, beautify, restyle, or add effects. Use a clean head-and-upper-torso portrait crop from this image, centered, with enough transparent margin to avoid cutting hair or face; exclude outstretched weapons from the portrait crop if outside shoulders. No new objects, no painted background, no drop shadow. This is a character identification tile; keep fidelity to the original image.
+
+firefly:
+Use case: background-extraction. Edit target: supplied official/promotional image of Firefly from Honkai Star Rail. Remove ALL scenery, decorative background, logos and text, leaving ONLY the existing character on genuine transparent alpha. Preserve the exact character identity, face, expression, hair, costume, pose, proportions and original game rendering style. Do not redesign, beautify, restyle, or add effects. Use a clean head-and-upper-torso portrait crop from this image, centered, with enough transparent margin to avoid cutting hair or face; exclude outstretched weapons from the portrait crop if outside shoulders. No new objects, no painted background, no drop shadow. This is a character identification tile; keep fidelity to the original image.
+
+chunli:
+Edit this game character artwork. Remove all background and decorative effects, preserve only Chun-Li from Street Fighter 6 on genuine transparent alpha. Preserve existing character identity, exact face, costume and rendering. Create a head and upper torso portrait crop of the existing image, no redesign, no new costume, no pose reconstruction. Exclude arms and legs outside portrait crop. No shadows or backdrop.
+
+elysia:
+Edit this game character artwork. Remove all background and decorative effects, preserve only Elysia on genuine transparent alpha. Preserve existing character identity, exact face, costume and rendering. Create a head and upper torso portrait crop of the existing image, no redesign, no new costume, no pose reconstruction. Exclude arms and legs outside portrait crop. No shadows or backdrop.
+
+
+tifa:
+Background extraction of official Tifa Lockhart screenshot from Final Fantasy VII Revelation. Preserve this EXACT character face, hair, pose, expression, costume and game rendering. Remove sky and all background leaving genuine transparent alpha. Head and shoulders portrait crop, enough margin around hair. No restyling, no new character details, no artificial shadow or backdrop. Keep the source colors and natural lighting, no beautification.

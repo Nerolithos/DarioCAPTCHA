@@ -1,3 +1,4 @@
+import { characters } from './characters';
 import { useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { classifyReply, isGreeting, type ChallengeProps } from './game';
@@ -205,18 +206,9 @@ const buyers = [
   { id: 'taylor', name: 'Taylor Swift' },
   { id: 'fan', name: 'Fan Bingbing', triggers: true },
   { id: 'rihanna', name: 'Rihanna' },
-  { id: 'zhang', name: 'Zhang Ziyi', triggers: true },
+  { id: 'alice', name: 'Alice Huang', triggers: true },
   { id: 'beyonce', name: 'Beyoncé' },
   { id: 'emma', name: 'Emma Watson' },
-];
-
-const characters = [
-  { id: 'jeanne', name: 'Jeanne d’Arc' },
-  { id: 'ningguang', name: 'Ningguang', triggers: true },
-  { id: 'camilla', name: 'Camilla' },
-  { id: 'katalina', name: 'Katalina' },
-  { id: 'titania', name: 'Titania' },
-  { id: 'himeko', name: 'Himeko', triggers: true },
 ];
 
 export function ImageChoices({ finish, locked, kind }: ChallengeProps & { kind: 'buyer' | 'role' }) {
