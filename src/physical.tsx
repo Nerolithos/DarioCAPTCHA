@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { type ChallengeProps } from './game';
 import { useText } from './i18n';
 import { Countdown, useCountdown, useLatest } from './shared';
@@ -152,15 +152,23 @@ export function Customs({ finish, locked }: ChallengeProps) {
 const EGG_SLOTS = [{ x: 61, y: 70 }, { x: 106, y: 83 }, { x: 77, y: 109 }];
 const SERVING = { x: 254, y: 89 };
 const EGG_DURATION = 15000;
+type EggPlacement = { index: number; point: Point };
+type Grip = EggPlacement & {
+  pointer: number | null;
+  offset: Point;
+  movedAt: number;
+  slipBudget: number;
+};
 
 export function Eggs({ finish, locked }: ChallengeProps) {
   const t = useText();
   const [served, setServed] = useState<number[]>([]);
-  const [held, setHeld] = useState<{ index: number; point: Point } | null>(null);
+  const [held, setHeld] = useState<EggPlacement | null>(null);
+  const [slipped, setSlipped] = useState<EggPlacement | null>(null);
   const [deadline, setDeadline] = useState<number | null>(null);
   const [note, setNote] = useState('');
   const board = useRef<HTMLDivElement>(null);
-  const hold = useRef<{ index: number; point: Point; pointer: number | null; strain: number } | null>(null);
+  const hold = useRef<Grip | null>(null);
   const done = useRef(false);
   const servedCount = useRef(0);
 
@@ -175,30 +183,50 @@ export function Eggs({ finish, locked }: ChallengeProps) {
   }
   const remaining = useCountdown(deadline, () => complete(servedCount.current));
 
-  function grab(index: number, pointer: number | null) {
+  function grab(index: number, pointer: number | null, contact = EGG_SLOTS[index]) {
     if (hold.current || locked || done.current) return false;
     const point = EGG_SLOTS[index];
-    hold.current = { index, point, pointer, strain: 0 };
+    const now = performance.now();
+    hold.current = {
+      index, point, pointer, movedAt: now,
+      offset: { x: point.x - contact.x, y: point.y - contact.y },
+      slipBudget: -Math.log1p(-Math.random()),
+    };
+    setSlipped(null);
     setHeld({ index, point });
     setNote('');
-    if (deadline === null) setDeadline(performance.now() + EGG_DURATION);
+    if (deadline === null) setDeadline(now + EGG_DURATION);
     return true;
   }
 
-  function move(next: Point, checkSlip: boolean) {
+  function move(next: Point, pointerMove: boolean) {
     const grip = hold.current;
     if (!grip) return;
     const point = { x: clamp(next.x, 15, 325), y: clamp(next.y, 16, 154) };
     const travel = distance(grip.point, point);
-    if (checkSlip) grip.strain = Math.max(0, grip.strain - 8) + Math.max(0, travel - 18);
-    if (grip.strain > 45) {
+    if (!travel) return;
+    const now = performance.now();
+    const speed = travel / Math.max(8, now - grip.movedAt);
+    // A longer carry increases the chance of slipping, with extra risk on quick drags.
+    const extraRisk = pointerMove ? clamp(speed - 0.55, 0, 3) * 0.0012 : 0;
+    grip.slipBudget -= travel * (0.0009 + extraRisk);
+    if (grip.slipBudget <= 0) {
       hold.current = null;
       setHeld(null);
+      setSlipped({ index: grip.index, point });
       setNote('Grip slipped. Move a little slower.');
       return;
     }
     grip.point = point;
+    grip.movedAt = now;
     setHeld({ index: grip.index, point });
+  }
+
+  function movePointer(event: PointerEvent<HTMLButtonElement>) {
+    const grip = hold.current;
+    if (!grip || grip.pointer !== event.pointerId || !board.current) return;
+    const pointer = coordinates(event, board.current);
+    move({ x: pointer.x + grip.offset.x, y: pointer.y + grip.offset.y }, true);
   }
 
   function drop() {
@@ -233,19 +261,26 @@ export function Eggs({ finish, locked }: ChallengeProps) {
       <span className="bowl-label mono" style={position({ x: 254, y: 151 })}>{t('BOWL B')}</span>
       {served.map((index, order) => <span className="egg placed-egg" key={index} style={position({ x: 226 + order * 25, y: 86 + (order === 1 ? 16 : -4) })} aria-hidden="true" />)}
       {EGG_SLOTS.map((point, index) => served.includes(index) ? null :
-        <button key={index} data-egg={index} className={`egg ${held?.index === index ? 'held' : ''}`} style={position(held?.index === index ? held.point : point)}
+        <button key={index} data-egg={index}
+          className={`egg ${held?.index === index ? 'held' : ''} ${slipped?.index === index ? 'slipped' : ''}`}
+          style={{
+            ...position(held?.index === index ? held.point : point),
+            ...(slipped?.index === index ? {
+              '--slip-x': position(slipped.point).left,
+              '--slip-y': position(slipped.point).top,
+            } : {}),
+          } as CSSProperties}
+          onAnimationEnd={() => setSlipped(current => current?.index === index ? null : current)}
           aria-label={t('Egg {number}. Press space to pick up or drop. Use arrow keys to move.', { number: index + 1 })} disabled={locked}
           onPointerDown={event => {
-            if (event.button !== 0 || !grab(index, event.pointerId)) return;
+            if (event.button !== 0 || !board.current || !grab(index, event.pointerId, coordinates(event, board.current))) return;
             event.currentTarget.setPointerCapture(event.pointerId);
-          }} onPointerMove={event => {
-            if (hold.current?.pointer === event.pointerId && board.current) move(coordinates(event, board.current), true);
-          }} onPointerUp={event => {
+          }} onPointerMove={movePointer} onPointerUp={event => {
             if (hold.current?.pointer !== event.pointerId) return;
-            if (board.current) move(coordinates(event, board.current), true);
+            movePointer(event);
             drop();
-          }} onLostPointerCapture={() => {
-            if (hold.current?.pointer != null) {
+          }} onLostPointerCapture={event => {
+            if (hold.current?.pointer === event.pointerId) {
               hold.current = null;
               setHeld(null);
             }
@@ -259,7 +294,12 @@ export function Eggs({ finish, locked }: ChallengeProps) {
             const next = arrowMove(event, grip.point);
             if (next) move(next, false);
           }} />)}
-      {held && <span className="chopsticks" style={position(held.point)} aria-hidden="true"><i /><i /></span>}
+      {held && <svg className="chopsticks" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+        <g transform={`translate(${held.point.x},${held.point.y}) rotate(-18)`}>
+          <path d="M7 -7 116 -18l1 5L7 -4q-2-1 0-3Z M7 6 116 12v5L7 9q-2-1 0-3Z" />
+          <path className="chopstick-grain" d="m20-7 91-9M20 7l91 7" />
+        </g>
+      </svg>}
     </div>
     {deadline !== null && <Countdown remaining={remaining} duration={EGG_DURATION} />}
     <p className="hint">{t('Drag slowly. Keyboard: Space to grip or drop, arrows to move.')}</p>

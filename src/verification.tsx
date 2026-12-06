@@ -44,7 +44,7 @@ export function Assets({ finish, locked }: ChallengeProps) {
     <div className="image-grid" aria-label={t('Strategic assets')}>
       {tileNames.map(([file, name, fallback], index) =>
         <button key={file} type="button" className="tile" aria-label={t(name)} aria-pressed={selected.includes(index)} disabled={locked} onClick={() => select(index)}>
-          <Photo file={`${replaced === index ? 'gpu3' : file}.jpg`} alt="" fallback={fallback} draggable={false} />
+          <Photo file={`${replaced === index ? 'gpu3' : file}.webp`} alt="" fallback={fallback} draggable={false} />
           {selected.includes(index) && <span className="tile-check" aria-hidden="true">✓</span>}
         </button>
       )}
@@ -77,27 +77,21 @@ function CaptchaArt({ word }: { word: string }) {
 export function Code({ finish, locked }: ChallengeProps) {
   const t = useText();
   const [answer, setAnswer] = useState('');
-  const [note, setNote] = useState('');
-  const input = useRef<HTMLInputElement>(null);
   const word = '1989';
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (locked) return;
-    if (answer.trim().normalize('NFKC') !== word) {
-      setNote('Characters do not match.');
-      input.current?.select();
-      return;
-    }
-    finish({ message: 'Correct. Additional verification required.' });
+    const code = answer.trim().normalize('NFKC');
+    if (locked || !code) return;
+    const flagged = code !== word;
+    finish({ flagged, message: flagged ? 'Incorrect code recorded.' : 'Correct. Additional verification required.' });
   }
   return <form onSubmit={submit}>
     <CaptchaArt word={word} />
     <label className="field-label" htmlFor="captcha-code">{t('Verification code')}</label>
     <div className="inline-form">
-      <input id="captcha-code" ref={input} value={answer} onChange={event => setAnswer(event.target.value)} disabled={locked} spellCheck={false} autoComplete="off" inputMode="numeric" maxLength={24} />
+      <input id="captcha-code" value={answer} onChange={event => setAnswer(event.target.value)} disabled={locked} spellCheck={false} autoComplete="off" inputMode="numeric" maxLength={24} />
       <button className="primary" disabled={locked || !answer.trim()}>{t('Verify')}</button>
     </div>
-    <div className="message" role="status">{note && t(note)}</div>
   </form>;
 }
 
@@ -176,7 +170,7 @@ export function Conversation({ finish, locked }: ChallengeProps) {
     });
   }
   return <form onSubmit={submit}>
-    <Photo className="conversation-image" file="how-are-you.png" alt={t('A stick figure says: Hello, how are you?')} fallback={t('Hello, how are you?')} />
+    <Photo className="conversation-image" file="how-are-you.webp" alt={t('A stick figure says: Hello, how are you?')} fallback={t('Hello, how are you?')} />
     <label className="field-label" htmlFor="greeting-reply">{t('Your reply')}</label>
     <div className="inline-form">
       <input id="greeting-reply" autoComplete="off" maxLength={180} value={answer} disabled={locked}
@@ -191,8 +185,8 @@ export function Conversation({ finish, locked }: ChallengeProps) {
 export function Portrait({ finish, locked }: ChallengeProps) {
   const t = useText();
   const choices = [
-    { file: 'liang-muscle.jpg', label: 'Portrait A', description: 'Muscular Liang at a lectern', message: 'Unofficial portrait recognized.' },
-    { file: 'liang.jpg', label: 'Portrait B', description: 'Liang speaking at a lectern', message: 'Press photograph recognized.' },
+    { file: 'liang-muscle.webp', label: 'Portrait A', description: 'Muscular Liang at a lectern', message: 'Unofficial portrait recognized.' },
+    { file: 'liang.webp', label: 'Portrait B', description: 'Liang speaking at a lectern', message: 'Press photograph recognized.' },
   ];
   return <>
     <div className="portrait-grid">
@@ -242,7 +236,7 @@ export function ImageChoices({ finish, locked, kind }: ChallengeProps & { kind: 
     <div className={`image-grid choice-grid ${isBuyer ? 'buyers' : 'characters'}`} role="group" aria-label={t(isBuyer ? 'Potential buyers' : 'Game characters')}>
       {options.map(({ id, name }) => <button key={id} type="button" className="tile" aria-label={t(name)} aria-pressed={selected.includes(id)} disabled={locked}
         onClick={() => setSelected(current => current.includes(id) ? current.filter(choice => choice !== id) : [...current, id])}>
-        <Photo file={`${kind}-${id}.${isBuyer ? 'jpg' : 'webp'}`} alt="" fallback={t(name)} draggable={false} />
+        <Photo file={`${kind}-${id}.webp`} alt="" fallback={t(name)} draggable={false} />
         {selected.includes(id) && <span className="tile-check" aria-hidden="true">✓</span>}
       </button>)}
     </div>

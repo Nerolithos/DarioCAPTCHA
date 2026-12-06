@@ -1,12 +1,12 @@
 export const settings = {
   destination: 'https://www.anthropic.com/',
-  reviewThreshold: 50,
+  reviewThreshold: 30,
   redirectDelay: 2600,
 };
 
 export const stages = [
   ['Image verification', 'Select all images with', 'strategic assets.'],
-  ['Text verification', 'Enter the digits', 'shown below.'],
+  ['Text verification', 'Enter the digits', 'shown below.', true],
   ['Export declaration', 'Who will you sell your', 'graphics card to?', true],
   ['Language screening', 'How do you say “bro”', 'without saying “bro”?', true],
   ['Conversation screening', 'Hello, how are you?', 'Reply to the greeting.', true],
@@ -53,7 +53,7 @@ export function gameReducer(state: GameState, action: Action): GameState {
     case 'ADVANCE':
       if (state.phase !== 'challenge' || !state.receipt) return state;
       if (state.stage < stages.length - 1) return { ...state, stage: state.stage + 1, receipt: null };
-      return percentage(state.tally) >= settings.reviewThreshold
+      return percentage(state.tally) > settings.reviewThreshold
         ? { phase: 'denied', tally: state.tally, usedLanguageShortcut: false }
         : { phase: 'allowed', tally: state.tally };
     case 'RESET':

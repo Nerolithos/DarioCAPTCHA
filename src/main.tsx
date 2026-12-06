@@ -35,14 +35,14 @@ const notices = {
 type Notice = keyof typeof notices;
 
 const memes = [
-  { file: 'dario-approval.jpg', caption: 'WHEN YOU REQUEST ACCESS TO REQUEST ACCESS', alt: 'Dario Amodei speaking onstage', display: 'close' },
-  { file: 'dario-review.jpg', caption: 'YOUR APPLICATION IS WITH THE RELEVANT TEAM', alt: 'Dario Amodei in a TechCrunch interview', display: 'wide' },
-  { file: 'dario-escalation.jpg', caption: 'HE SOLVED 8 × 7 IN THREE SECONDS.', alt: 'Dario Amodei holding a microphone', display: 'reaction' },
-  { file: 'dario-curtain.jpg', alt: 'Four-panel Dario and Anthropic curtain comic', display: 'complete' },
-  { file: 'dario-user-1.avif', alt: 'A lineup of flexing AI mascots', display: 'complete' },
-  { file: 'dario-user-2.avif', alt: 'Dario caricature reclining in an orange Claude costume', display: 'complete' },
-  { file: 'dario-user-3.avif', alt: 'Dario caricature inside an orange Claude ball', display: 'complete' },
-  { file: 'dario-user-4.avif', alt: 'Yellow Dario caricature in glasses', display: 'complete' },
+  { file: 'dario-approval.webp', caption: 'WHEN YOU REQUEST ACCESS TO REQUEST ACCESS', alt: 'Dario Amodei speaking onstage', display: 'close' },
+  { file: 'dario-review.webp', caption: 'YOUR APPLICATION IS WITH THE RELEVANT TEAM', alt: 'Dario Amodei in a TechCrunch interview', display: 'wide' },
+  { file: 'dario-escalation.webp', caption: 'HE SOLVED 8 × 7 IN THREE SECONDS.', alt: 'Dario Amodei holding a microphone', display: 'reaction' },
+  { file: 'dario-curtain.webp', alt: 'Four-panel Dario and Anthropic curtain comic', display: 'complete' },
+  { file: 'dario-user-1.webp', alt: 'A lineup of flexing AI mascots', display: 'complete' },
+  { file: 'dario-user-2.webp', alt: 'Dario caricature reclining in an orange Claude costume', display: 'complete' },
+  { file: 'dario-user-3.webp', alt: 'Dario caricature inside an orange Claude ball', display: 'complete' },
+  { file: 'dario-user-4.webp', alt: 'Yellow Dario caricature in glasses', display: 'complete' },
 ];
 const locales = [['ja', '日本語'], ['es', 'Español']] as const;
 
@@ -54,6 +54,14 @@ function Languages({ locale, select, shortcut }: { locale: Locale; select: (loca
       {locale === id ? 'English' : label}
     </button>)}
   </nav>;
+}
+
+function GitHubLink() {
+  return <a className="mast-icon" aria-label="GitHub" title="GitHub" href="https://github.com/Nerolithos/DarioCAPTCHA" target="_blank" rel="noopener noreferrer">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+    </svg>
+  </a>;
 }
 
 function SoundIcon({ muted }: { muted: boolean }) {
@@ -82,8 +90,8 @@ function Gallery({ tally, usedLanguageShortcut, retry }: { tally: Tally | null; 
         <h1 id="gallery-title" tabIndex={-1} ref={heading}>{t('Access denied.')}</h1>
       </div>
       {usedLanguageShortcut && <p className="shortcut-verdict" lang="zh-Hant">系統判定：中國人 <small>／遊戲判定</small></p>}
-      {tally && <ScoreLabel tally={tally} />}
-      <button className="secondary" onClick={retry}>{t('Retry verification')}</button>
+      {tally && <div className="gallery-verdict"><p className="shortcut-verdict">{t('Verdict: Chinese')}</p><ScoreLabel tally={tally} /></div>}
+      <div className="gallery-actions"><button className="secondary" onClick={retry}>{t('Retry verification')}</button><GitHubLink /></div>
     </header>
     <div className="meme-wall">
       {memes.map(meme => <figure className={`meme ${meme.display}`} key={meme.file}>
@@ -221,7 +229,8 @@ function Game({ locale, setLocale }: { locale: Locale; setLocale: (locale: Local
       <a className="brand" href="./" aria-label={t('DarioCAPTCHA home')}><Seal /><span>Dario<span>CAPTCHA</span></span></a>
       <div className="mast-right">
         <span className="availability mono"><i /> {t('Verification online')}</span>
-        <button className="sound" aria-label={t(muted ? 'Enable sound' : 'Mute sound')} title={t(muted ? 'Enable sound' : 'Mute sound')} onClick={() => { setMuted(!muted); ping(480, muted); }}><SoundIcon muted={muted} /></button>
+        <button className="mast-icon" aria-label={t(muted ? 'Enable sound' : 'Mute sound')} title={t(muted ? 'Enable sound' : 'Mute sound')} onClick={() => { setMuted(!muted); ping(480, muted); }}><SoundIcon muted={muted} /></button>
+        <GitHubLink />
       </div>
     </header>
     <main>{content}</main>

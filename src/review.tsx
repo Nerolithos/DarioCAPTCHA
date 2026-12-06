@@ -96,7 +96,7 @@ export function Executive({ finish, locked }: ChallengeProps) {
   const remaining = useCountdown(deadline, () => resolve(false));
   return <>
     <div className="executive-photo">
-      <Photo file="dario-approval.jpg" alt={t('Dario Amodei at TechCrunch Disrupt')} fallback={t('Executive portrait')} />
+      <Photo file="dario-approval.webp" alt={t('Dario Amodei at TechCrunch Disrupt')} fallback={t('Executive portrait')} />
       <span className="mono">{t('D. AMODEI / AUTHORIZING OFFICER')}</span>
     </div>
     {deadline !== null && <Countdown remaining={remaining} duration={REVIEW_TIME} />}

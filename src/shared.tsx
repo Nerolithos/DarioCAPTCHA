@@ -3,7 +3,7 @@ import { asset } from './game';
 import { useText } from './i18n';
 
 export function Seal({ className }: { className?: string }) {
-  return <img className={className} src={asset('seal.svg')} width="34" height="34" alt="" />;
+  return <img className={className} src={asset('seal.webp')} width="34" height="34" alt="" />;
 }
 
 export function Photo({ file, fallback, ...props }: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & { file?: string; fallback: ReactNode }) {

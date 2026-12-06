@@ -3,38 +3,38 @@ DarioCAPTCHA — Asset credits
 The following Wikimedia Commons photos are displayed at reduced size and/or cropped.
 Caption overlays on the Dario photos are original parody text.
 
-GPU photos (gpu.jpg, gpu2.jpg, gpu3.jpg) — Benlisquare, CC BY-SA 4.0
+GPU photos (gpu.webp, gpu2.webp, gpu3.webp) — Benlisquare, CC BY-SA 4.0
 https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090.jpg
 https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational.jpg
 https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational_corner_view.jpg
 https://creativecommons.org/licenses/by-sa/4.0/
 
-Server rack (server.jpg) — Wil Weterings, public domain
+Server rack (server.webp) — Wil Weterings, public domain
 https://commons.wikimedia.org/wiki/File:Datacenter.jpg
 
-Potatoes (potato.jpg) — Scott Bauer / USDA ARS, public domain
+Potatoes (potato.webp) — Scott Bauer / USDA ARS, public domain
 https://commons.wikimedia.org/wiki/File:Patates.jpg
 
-Calculator (calculator.jpg) — Wj32, public domain
+Calculator (calculator.webp) — Wj32, public domain
 https://commons.wikimedia.org/wiki/File:Casio_FX-82MS.jpg
 
-Toaster (toaster.jpg) — Donovan Govan, CC BY-SA 3.0
+Toaster (toaster.webp) — Donovan Govan, CC BY-SA 3.0
 https://commons.wikimedia.org/wiki/File:Toaster.jpg
 https://creativecommons.org/licenses/by-sa/3.0/
 
-Mouse (mouse.jpg) — Darkone, CC BY-SA 2.5
+Mouse (mouse.webp) — Darkone, CC BY-SA 2.5
 https://commons.wikimedia.org/wiki/File:3-Tasten-Maus_Microsoft.jpg
 https://creativecommons.org/licenses/by-sa/2.5/
 
-Coffee (mug.jpg) — Julius Schorzman, CC BY-SA 2.0
+Coffee (mug.webp) — Julius Schorzman, CC BY-SA 2.0
 https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG
 https://creativecommons.org/licenses/by-sa/2.0/
 
-Rubber duck (duck.jpg) — Terri Bateman, CC BY 2.0
+Rubber duck (duck.webp) — Terri Bateman, CC BY 2.0
 https://commons.wikimedia.org/wiki/File:Yellow_rubber_duck.jpg
 https://creativecommons.org/licenses/by/2.0/
 
-Dario Amodei (dario-approval.jpg, dario-review.jpg, dario-escalation.jpg)
+Dario Amodei (dario-approval.webp, dario-review.webp, dario-escalation.webp)
 Kimberly White / Getty Images for TechCrunch, shared by TechCrunch under CC BY 2.0
 https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg
 https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_05.jpg
@@ -42,9 +42,9 @@ https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_
 https://creativecommons.org/licenses/by/2.0/
 
 User-supplied images
-Liang Wenfeng lecture photo and muscle meme: liang.jpg, liang-muscle.jpg.
-Dario / Claude memes: dario-curtain.jpg, dario-user-1.avif through dario-user-4.avif.
-Conversation illustration: how-are-you.png.
+Liang Wenfeng lecture photo and muscle meme: liang.webp, liang-muscle.webp.
+Dario / Claude memes: dario-curtain.webp, dario-user-1.webp through dario-user-4.webp.
+Conversation illustration: how-are-you.webp.
 The attached files did not include creator names or license terms.
 
 GPU buyer photographs (cropped and resized)
