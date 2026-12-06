@@ -1,0 +1,78 @@
+DarioCAPTCHA — Asset credits
+
+The following Wikimedia Commons photos are displayed at reduced size and/or cropped.
+Caption overlays on the Dario photos are original parody text.
+
+GPU photos (gpu.jpg, gpu2.jpg, gpu3.jpg) — Benlisquare, CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090.jpg
+https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational.jpg
+https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational_corner_view.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Server rack (server.jpg) — Wil Weterings, public domain
+https://commons.wikimedia.org/wiki/File:Datacenter.jpg
+
+Potatoes (potato.jpg) — Scott Bauer / USDA ARS, public domain
+https://commons.wikimedia.org/wiki/File:Patates.jpg
+
+Calculator (calculator.jpg) — Wj32, public domain
+https://commons.wikimedia.org/wiki/File:Casio_FX-82MS.jpg
+
+Toaster (toaster.jpg) — Donovan Govan, CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Toaster.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Mouse (mouse.jpg) — Darkone, CC BY-SA 2.5
+https://commons.wikimedia.org/wiki/File:3-Tasten-Maus_Microsoft.jpg
+https://creativecommons.org/licenses/by-sa/2.5/
+
+Coffee (mug.jpg) — Julius Schorzman, CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Rubber duck (duck.jpg) — Terri Bateman, CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Yellow_rubber_duck.jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Dario Amodei (dario-approval.jpg, dario-review.jpg, dario-escalation.jpg)
+Kimberly White / Getty Images for TechCrunch, shared by TechCrunch under CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg
+https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_05.jpg
+https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_02.jpg
+https://creativecommons.org/licenses/by/2.0/
+
+User-supplied images
+Liang Wenfeng lecture photo and muscle meme: liang.jpg, liang-muscle.jpg.
+Dario / Claude memes: dario-curtain.jpg, dario-user-1.avif through dario-user-4.avif.
+Conversation illustration: how-are-you.png.
+The attached files did not include creator names or license terms.
+
+GPU buyer photographs (cropped and resized)
+Fan Bingbing, Zhang Ziyi, Emma Watson — Georges Biard, CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Fan_Bingbing_Cannes_2013.jpg
+https://commons.wikimedia.org/wiki/File:Zhang_Ziyi_Cannes.jpg
+https://commons.wikimedia.org/wiki/File:Emma_Watson_2013.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+Taylor Swift — iHeartRadioCA, CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png
+Rihanna — SIGMA, CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Rihanna_Fenty_2018.png
+Beyoncé — Sassy, CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Beyoncé_at_The_Lion_King_European_Premiere_2019.png
+https://creativecommons.org/licenses/by/3.0/
+
+Referenced game artwork (resized, some crops)
+Ningguang — Genshin Impact © COGNOSPHERE / miHoYo
+https://skowt.cc/a/zaLPrzK7B
+Himeko — Honkai: Star Rail © miHoYo
+https://skowt.cc/a/BM6LrxqVu
+Camilla and Titania — Fire Emblem Heroes © Nintendo / Intelligent Systems
+https://guide.fire-emblem-heroes.com/en-US/11005005000308-2/
+https://guide.fire-emblem-heroes.com/en-US/08001002000126-2/
+Jeanne d’Arc — Fate/Grand Order © TYPE-MOON / FGO PROJECT
+https://apps.atlasacademy.io/db/NA/servant/59
+Katalina — Granblue Fantasy © Cygames
+https://gbf.wiki/Katalina_(Grand)
+https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img/sp/assets/npc/zoom/3040054000_01.png
+
+Verification seal, interface graphics, sound effects and on-site meme captions are original to this project.
