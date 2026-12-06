@@ -76,3 +76,16 @@ https://gbf.wiki/Katalina_(Grand)
 https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img/sp/assets/npc/zoom/3040054000_01.png
 
 Verification seal, interface graphics, sound effects and on-site meme captions are original to this project.
+
+bliss.jpg — “Bliss”, Charles O’Rear / Microsoft, Windows XP desktop wallpaper.
+Source: https://github.com/bartekl1/windows-ui-assets/blob/main/Wallpapers/Windows%20XP/Desktop/Bliss.bmp
+Converted to JPEG for the requested parody desktop; original rights remain with their owners.
+
+Dario peeking portrait
+Input: user-supplied portrait, 2026-12-06.
+Tool: built-in image_gen, transparent_background=true.
+Master: dario-peeking.png; browser delivery: dario-peeking.webp (transparent WebP).
+Final prompt:
+Use case: background-extraction. Edit target: attached photograph of Dario. Remove the entire dark background and all gray rectangles, output a clean photorealistic head and shoulders cutout on genuine transparent alpha. Preserve his exact face, hair, glasses, expression, clothing and original colors. Do not redraw or stylize the person. Tight portrait crop around hair, head and shoulders with small transparent margin. Keep complete hair and ears. No added shadows, no text, no scenery. Asset will be layered behind a grassy hill in a web desktop.
+
+The Bliss wallpaper is rendered as a background and a grass foreground using a shared SVG coordinate system and a hill-contour clipping path; the portrait sits between these layers.

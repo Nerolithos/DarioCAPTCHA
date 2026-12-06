@@ -370,3 +370,55 @@ dialog form { text-align: right; }
   .metro-tunnel { animation: none; }
   .subway-game[data-trip-phase] .subway-ticket, .metro-door { transition: none; }
 }
+
+/* Desktop boot sequence. Kept outside the game shell so it fills the viewport. */
+.win-desktop { min-height: 100svh; position: relative; background-color: #508dc5; background-size: cover; background-position: center; font-family: 'Segoe UI', Arial, sans-serif; padding: 24px 18px 70px; display: grid; place-items: center; }
+.desktop-shortcut { position: absolute; top: 22px; left: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 80px; padding: 8px 4px; color: white; background: transparent; border: 1px solid transparent; border-radius: 5px; }
+.desktop-shortcut:hover:not(:disabled), .desktop-shortcut:focus-visible { background: #b9dfff38; border-color: #d7eaff85; }
+.desktop-shortcut:disabled { opacity: 1; }
+.desktop-icon-label { font-size: 12px; text-shadow: 1px 2px 3px #142852, 0 0 2px #142852; }
+.claude-app-icon { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(145deg, #fffdf8, #eee9de); border: 1px solid #fff9; flex: none; box-shadow: 0 3px 7px #17293b28, inset 0 -1px 1px #b7a38b20; }
+.claude-app-icon svg { width: 84%; height: 84%; fill: #ce805f; filter: drop-shadow(0 1px 0 #fff8); }
+.win-taskbar { position: absolute; inset: auto 0 0; height: 52px; display: flex; align-items: center; justify-content: center; color: #262b32; background: #edf3f5db; backdrop-filter: blur(28px) saturate(1.5); -webkit-backdrop-filter: blur(28px) saturate(1.5); border-top: 1px solid #ffffffa6; box-shadow: 0 -1px 12px #2137470a; }
+.win-taskbar-center { display: flex; align-items: center; gap: 5px; height: 100%; }
+.win-start, .win-search, .win-task { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 5px; }
+.win-flag { display: grid; grid-template-columns: 10px 10px; gap: 2px; }
+.win-flag i { height: 10px; background: linear-gradient(145deg, #31a5ef, #0077d3); }
+.win-search svg { width: 22px; height: 22px; fill: none; stroke: #303740; stroke-width: 1.6; }
+.win-task { position: relative; padding: 0; border: 1px solid transparent; background: transparent; }
+.win-task:hover, .win-task.running { background: #ffffff80; border-color: #fff6; }
+.win-task.running::after { content: ''; position: absolute; bottom: 1px; width: 16px; height: 3px; border-radius: 3px; background: #0078d4; }
+.win-task .claude-app-icon { width: 29px; height: 29px; border-radius: 7px; box-shadow: 0 1px 2px #0001; }
+.win-tray { position: absolute; right: 15px; height: 100%; display: flex; align-items: center; gap: 14px; }
+.win-network { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.win-clock { display: flex; flex-direction: column; justify-content: center; gap: 3px; text-align: right; font-size: 11px; line-height: 1.25; }
+.win-titlebar .claude-app-icon { width: 19px; height: 19px; border-radius: 5px; box-shadow: none; }
+.claude-window { width: min(590px, 100%); border: 1px solid #ffffffb0; border-radius: 12px; box-shadow: 0 24px 60px #14263540, 0 2px 10px #0002; overflow: hidden; animation: app-open .24s ease-out both; z-index: 1; }
+.win-titlebar { height: 40px; background: #f6f4eeeF; backdrop-filter: blur(24px); color: #393833; display: flex; align-items: center; justify-content: space-between; padding-left: 13px; font-size: 12px; font-weight: 400; border-bottom: 1px solid #e7e2d754; }
+.win-titlebar > span:first-child { display: flex; align-items: center; gap: 9px; }
+.win-window-decoration { display: flex; align-self: stretch; color: #66635d; }
+.win-window-decoration i { display: grid; place-items: center; width: 44px; font: normal 15px 'Segoe UI', sans-serif; }
+.claude-splash { position: relative; background: #f5f3ed; min-height: 410px; padding: 58px 36px 62px; display: flex; flex-direction: column; align-items: center; text-align: center; color: #35332f; }
+.claude-burst { width: 84px; height: 84px; margin-bottom: 17px; }.claude-burst svg { width: 100%; fill: #d47755; animation: claude-breathe 2.4s ease-in-out infinite; }
+.claude-splash h1 { font: 42px Georgia, serif; margin: 0; letter-spacing: -1.6px; }
+.boot-caption { margin: 14px 0 30px; color: #89847c; font: 13px Georgia, serif; }
+.boot-loading { width: min(250px, 100%); }.boot-meter { height: 3px; background: #e6e1d8; border-radius: 4px; overflow: hidden; }.boot-meter i { display: block; height: 100%; background: #ce795a; transition: width .25s ease; }
+.boot-loading p { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: #837b70; margin: 10px 0 0; }.boot-loading p span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.boot-footnote { position: absolute; bottom: 19px; font-size: 10px; color: #999187; letter-spacing: .04em; }
+.boot-recovery { font-size: 12px; color: #70665b; margin-top: 15px; }.boot-recovery button { background: #fffaf2; border: 1px solid #cbbcae; border-radius: 5px; padding: 8px 12px; margin: 3px; font-size: 12px; color: #614d3e; }
+@keyframes app-open { from { opacity: 0; transform: scale(.94) translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes claude-breathe { 0%, 100% { transform: rotate(-12deg) scale(.83); opacity: .65; } 50% { transform: rotate(18deg) scale(1); opacity: 1; } }
+@media (max-width: 600px) { .claude-splash { min-height: 360px; padding: 40px 22px 60px; }.desktop-shortcut { left: 12px; top: 14px; }.win-desktop { padding-inline: 12px; }.win-task { width: 48px; } }
+@media (prefers-reduced-motion: reduce) { .claude-window, .claude-burst svg { animation: none; }.boot-meter i { transition: none; } }
+
+@media (max-width: 420px) { .win-taskbar-center { margin-right: 66px; }.win-tray { right: 9px; gap: 7px; }.win-network { display: none; }.win-clock { font-size: 10px; }.win-task { width: 42px; } }
+
+.desktop-landscape { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.desktop-peeker { transform: translateY(110px); opacity: 0; }
+.desktop-peeker.visible { opacity: 1; animation: dario-peek 3s cubic-bezier(.22,.65,.3,1) .35s both; }
+.desktop-shortcut, .win-taskbar { z-index: 2; }
+@keyframes dario-peek { from { transform: translateY(110px); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .desktop-peeker.visible { animation: none; transform: none; } }
+
+.watching-iris { transition: transform 110ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .watching-iris { transition: none; } }

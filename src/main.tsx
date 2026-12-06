@@ -7,6 +7,7 @@ import { Customs, Eggs } from './physical';
 import { Subway } from './subway';
 import { Executive, Regulatory } from './review';
 import { LocaleContext, useText, type Locale } from './i18n';
+import { Desktop } from './desktop';
 import './style.css';
 
 type StageProps = ChallengeProps & { revealPrompt: () => void };
@@ -105,7 +106,10 @@ function Gallery({ tally, usedLanguageShortcut, retry }: { tally: Tally | null; 
 function App() {
   const [locale, setLocale] = useState<Locale>('en');
   useEffect(() => { document.documentElement.lang = locale; }, [locale]);
-  return <LocaleContext.Provider value={locale}><Game locale={locale} setLocale={setLocale} /></LocaleContext.Provider>;
+  const [booted, setBooted] = useState(() => window.location.hash === '#dario-403');
+  return <LocaleContext.Provider value={locale}>{booted
+    ? <Game locale={locale} setLocale={setLocale} />
+    : <Desktop enter={() => setBooted(true)} />}</LocaleContext.Provider>;
 }
 
 function Game({ locale, setLocale }: { locale: Locale; setLocale: (locale: Locale) => void }) {
@@ -145,7 +149,7 @@ function Game({ locale, setLocale }: { locale: Locale; setLocale: (locale: Local
   }, []);
 
   useEffect(() => {
-    if (stage >= 0 || state.phase === 'allowed') heading.current?.focus();
+    if (stage >= 0 || state.phase === 'allowed' || state.phase === 'idle') heading.current?.focus();
   }, [stage, state.phase]);
 
   useEffect(() => {
@@ -207,7 +211,7 @@ function Game({ locale, setLocale }: { locale: Locale; setLocale: (locale: Local
     content = <section className="entry" aria-labelledby="entry-title">
       <div className="entry-heading">
         <span className="eyebrow mono">{t('ACCESS GATEWAY')}</span>
-        <h1 id="entry-title">{t('Verify your access')}</h1>
+        <h1 id="entry-title" ref={heading} tabIndex={-1}>{t('Verify your access')}</h1>
       </div>
       <div className="widget">
         <div className="widget-row">
