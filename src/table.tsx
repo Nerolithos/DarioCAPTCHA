@@ -6,6 +6,7 @@ type Point = { x: number; y: number };
 const width = 480;
 const height = 258;
 const startingPoint = { x: 240, y: 204 };
+const bottleCap = { left: 321, right: 345, y: 39 };
 const tips = [{ x: -78, y: -5 }, { x: -78, y: 4 }];
 
 function onTable({ x, y }: Point) {
@@ -14,13 +15,13 @@ function onTable({ x, y }: Point) {
 }
 
 function placement({ x, y }: Point) {
-  if (x - 78 <= 354 && x + 74 >= 311 && y >= 28 && y <= 87) return 'bottle';
+  if (x - 65 <= bottleCap.left && x + 65 >= bottleCap.right && Math.abs(y - bottleCap.y) <= 7) return 'bottle';
   if (tips.every(tip => onTable({ x: x + tip.x, y: y + tip.y }))) return 'flat';
   if (tips.some(tip => onTable({ x: x + tip.x, y: y + tip.y })) || [0, -54, 70].some(offset => onTable({ x: x + offset, y }))) return 'overhang';
   return 'floor';
 }
 
-function TableScene({ bottleActive }: { bottleActive: boolean }) {
+function TableScene() {
   return <svg className="table-art" viewBox="0 0 480 258" aria-hidden="true">
     <rect width="480" height="258" fill="#e2ddc9" />
     <path fill="#d4c7aa" d="M0 95h480v163H0z" />
@@ -32,7 +33,6 @@ function TableScene({ bottleActive }: { bottleActive: boolean }) {
     <path fill="none" stroke="#9f704e" opacity=".72" d="M67 31q125 9 347 0M59 54q153-13 365 2M52 77q140 8 381 0M38 110q153-11 408 0" />
     <path stroke="#e6ba85" strokeWidth="2" d="M28 131h424" />
     <ellipse cx="333" cy="102" rx="30" ry="10" fill="#714a33" opacity=".35" />
-    {bottleActive && <ellipse cx="333" cy="82" rx="34" ry="19" fill="none" stroke="#f8df9b" strokeWidth="3" strokeDasharray="4 4" />}
     <path fill="#61342b" stroke="#492d27" d="M316 55c0-5 7-9 7-14h20c0 5 7 9 7 14v35q0 10-17 10t-17-10z" />
     <path fill="#9f5d40" d="M321 58q0-3 5-8v40l-5-1z" />
     <path fill="#f0d28a" stroke="#935f42" d="M317 65h32v19h-32z" />
@@ -46,10 +46,8 @@ export function ChopstickTable({ finish, locked }: ChallengeProps) {
   const t = useText();
   const [point, setPoint] = useState(startingPoint);
   const [moving, setMoving] = useState(false);
-  const [note, setNote] = useState('');
   const drag = useRef<{ id: number; origin: Point; start: Point } | null>(null);
   const scene = useRef<HTMLDivElement>(null);
-  const outcome = placement(point);
 
   function dragPoint(event: PointerEvent<HTMLButtonElement>, origin: Point, start: Point) {
     const box = scene.current!.getBoundingClientRect();
@@ -62,14 +60,9 @@ export function ChopstickTable({ finish, locked }: ChallengeProps) {
   function place(next: Point) {
     if (locked) return;
     const result = placement(next);
-    if (result === 'floor') {
-      setNote('Place the chopsticks on the table first.');
-      return;
-    }
-    finish({
-      flagged: result !== 'flat',
-      message: result === 'flat' ? 'Tips resting on the table.' : result === 'bottle' ? 'Chopsticks resting on the soy sauce bottle.' : 'Tips hanging over the edge.',
-    });
+    if (result === 'floor') return;
+    if (result === 'bottle') setPoint({ x: next.x, y: bottleCap.y });
+    finish({ flagged: result !== 'flat', message: '' });
   }
 
   function moveWithKeys(event: KeyboardEvent<HTMLButtonElement>) {
@@ -77,15 +70,14 @@ export function ChopstickTable({ finish, locked }: ChallengeProps) {
     const offset = offsets[event.key];
     if (!offset) return;
     event.preventDefault();
-    setNote('');
     setPoint(current => ({ x: Math.min(404, Math.max(78, current.x + offset.x)), y: Math.min(236, Math.max(25, current.y + offset.y)) }));
   }
 
   return <div className="table-game">
     <div className="table-scene" ref={scene}>
-      <TableScene bottleActive={moving && outcome === 'bottle'} />
+      <TableScene />
       <button type="button" className={`table-chopsticks ${moving ? 'moving' : ''}`} disabled={locked}
-        aria-label={t('Pair of chopsticks')}
+        aria-label={t('Pair of chopsticks')} aria-description={t('Drag the pair, or move it with the arrow keys and press Enter.')}
         style={{ left: `${point.x / width * 100}%`, top: `${point.y / height * 100}%` }}
         onKeyDown={moveWithKeys}
         onClick={event => { if (event.detail === 0) place(point); }}
@@ -100,7 +92,6 @@ export function ChopstickTable({ finish, locked }: ChallengeProps) {
           if (active?.id !== event.pointerId || !scene.current) return;
           const next = dragPoint(event, active.origin, active.start);
           setMoving(true);
-          setNote('');
           setPoint(next);
         }}
         onPointerUp={event => {
@@ -119,11 +110,6 @@ export function ChopstickTable({ finish, locked }: ChallengeProps) {
           <path d="m115 7 32-.5m-32 14 31 1" stroke="#c08055" />
         </svg>
       </button>
-    </div>
-    <p className="hint">{t('Drag the pair, or move it with the arrow keys and press Enter.')}</p>
-    <div className="challenge-actions">
-      <div className="message" role="status">{note && t(note)}</div>
-      <button className="primary" type="button" disabled={locked} onClick={() => place(point)}>{t('Place chopsticks')}</button>
     </div>
   </div>;
 }

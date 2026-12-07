@@ -430,3 +430,29 @@ dialog form { text-align: right; }
 .paper-slot.marked { border-color: transparent; }
 .paper-verdict { color: #8c332c; font-size: .78rem; margin: 8px 0 0; }
 .floating-mark { position: fixed; z-index: 10; display: grid; place-items: center; width: 42px; height: 42px; transform: translate(-50%, -50%); border: 1px solid #ae342e; border-radius: 50%; background: #f8e6d9; box-shadow: 1px 3px #68403238; pointer-events: none; }
+
+.challenge:has(.rice-game) { width: min(100%, 484px); }
+.rice-board { position: relative; width: 100%; aspect-ratio: 400 / 244; overflow: hidden; background: #e3bd89; border: 1px solid #9c7651; }
+.rice-art { display: block; width: 100%; height: 100%; }
+.rice-steam path { animation: rice-steam 2.3s steps(6, end) infinite; }
+.rice-steam path:nth-child(2) { animation-delay: -.7s; }
+.rice-steam path:nth-child(3) { animation-delay: -1.45s; }
+@keyframes rice-steam {
+  0% { transform: translateY(9px); opacity: 0; }
+  30% { opacity: .92; }
+  100% { transform: translateY(-20px); opacity: 0; }
+}
+.rice-vessel, .rice-spoon { position: absolute; padding: 0; border: 0; background: transparent; }
+.rice-vessel { z-index: 1; border: 2px solid transparent; border-radius: 5px; }
+.rice-cooker { left: 11.5%; top: 41.8%; width: 34.5%; height: 26.2%; }
+.rice-bowl { left: 59%; top: 48.8%; width: 29.75%; height: 32%; }
+.rice-vessel.targeted, .rice-vessel:hover:not(:disabled) { border-color: #fff2c6; box-shadow: inset 0 0 0 1px #8e5737; }
+.rice-spoon { z-index: 2; width: 20.25%; min-width: 50px; min-height: 26px; display: grid; align-items: center; transform: translate(-50%, -50%); touch-action: none; cursor: grab; }
+.rice-spoon:active { cursor: grabbing; }
+.rice-spoon svg { display: block; width: 100%; filter: drop-shadow(1px 2px 0 #6e523a55); }
+.rice-spoon:active svg { filter: drop-shadow(2px 4px 0 #6e523a55); }
+.rice-amount { margin-right: auto; color: #624d34; font-size: .84rem; }
+.rice-note { min-height: 1.35em; margin: 5px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) {
+  .rice-steam path { animation: none; opacity: .68; }
+}

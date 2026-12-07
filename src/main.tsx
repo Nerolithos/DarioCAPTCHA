@@ -5,6 +5,7 @@ import { Photo, Seal } from './shared';
 import { Assets, Code, Conversation, ImageChoices, Portrait, TimedQuestion } from './verification';
 import { Customs, Eggs } from './physical';
 import { ChopstickTable } from './table';
+import { Rice } from './rice';
 import { Subway } from './subway';
 import { Executive, TestPaper } from './review';
 import { LocaleContext, useText, type Locale } from './i18n';
@@ -23,6 +24,7 @@ const challenges: ComponentType<StageProps>[] = [
   Customs,
   Eggs,
   ChopstickTable,
+  Rice,
   Subway,
   Portrait,
   (props: ChallengeProps) => <ImageChoices {...props} kind="role" />,
@@ -195,7 +197,7 @@ function Game({ locale, setLocale }: { locale: Locale; setLocale: (locale: Local
       </header>
       <div className="challenge-body">
         <Challenge key={state.stage} finish={finish} locked={Boolean(state.receipt)} revealPrompt={() => setBroRevealed(true)} />
-        <div className="receipt" role="status">{state.receipt && <><span aria-hidden="true">▸</span> {t(state.receipt.message)}</>}</div>
+        <div className="receipt" role="status">{state.receipt?.message && <><span aria-hidden="true">▸</span> {t(state.receipt.message)}</>}</div>
       </div>
       {languages}
     </section>;

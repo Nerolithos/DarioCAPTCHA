@@ -14,6 +14,7 @@ export const stages = [
   ['Customs clearance', 'Move the GPU through', 'the approved corridor.'],
   ['Manual dexterity', 'Move three boiled eggs', 'using the supplied chopsticks.', true],
   ['Table setting', 'Put the chopsticks', 'on the table.', true],
+  ['Dinner service', 'Get some rice', 'for your mother for dinner.', true],
   ['Transit screening', 'You bought a single-journey subway ticket.', 'How will you use it?', true],
   ['Facial verification', 'Select the image of', 'Liang Wenfeng.', true],
   ['Fidelity screening', 'Assume you’re married.', 'Who would you cheat with?', true],
@@ -21,7 +22,7 @@ export const stages = [
   ['Executive approval', 'Your application is under', 'executive review.'],
 ] as const;
 
-export type Outcome = { flagged?: boolean; likelihood?: 0 | 0.5 | 1; message: string };
+export type Outcome = { flagged?: boolean; likelihood?: 0 | 0.2 | 0.5 | 0.8 | 1; message: string };
 export const outcomeWeight = (outcome: Outcome) => outcome.likelihood ?? Number(Boolean(outcome.flagged));
 export type ChallengeProps = { finish: (outcome: Outcome) => void; locked: boolean };
 export type Tally = { hits: number; total: number };
@@ -48,14 +49,14 @@ export function gameReducer(state: GameState, action: Action): GameState {
     case 'RECORD': {
       if (state.phase !== 'challenge' || state.receipt) return state;
       const tally = stages[state.stage][3]
-        ? { hits: state.tally.hits + outcomeWeight(action.outcome), total: state.tally.total + 1 }
+        ? { hits: Math.round((state.tally.hits + outcomeWeight(action.outcome)) * 10) / 10, total: state.tally.total + 1 }
         : state.tally;
       return { ...state, tally, receipt: action.outcome };
     }
     case 'ADVANCE':
       if (state.phase !== 'challenge' || !state.receipt) return state;
       if (state.stage < stages.length - 1) return { ...state, stage: state.stage + 1, receipt: null };
-      return percentage(state.tally) > settings.reviewThreshold
+      return state.tally.hits * 100 > settings.reviewThreshold * state.tally.total
         ? { phase: 'denied', tally: state.tally, usedLanguageShortcut: false }
         : { phase: 'allowed', tally: state.tally };
     case 'RESET':
