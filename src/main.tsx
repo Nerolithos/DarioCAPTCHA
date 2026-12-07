@@ -1,11 +1,12 @@
 import { StrictMode, useEffect, useReducer, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { asset, gameReducer, percentage, settings, stages, type ChallengeProps, type GameState, type Outcome, type Tally } from './game';
+import { asset, gameReducer, outcomeWeight, percentage, settings, stages, type ChallengeProps, type GameState, type Outcome, type Tally } from './game';
 import { Photo, Seal } from './shared';
 import { Assets, Code, Conversation, ImageChoices, Portrait, TimedQuestion } from './verification';
 import { Customs, Eggs } from './physical';
+import { ChopstickTable } from './table';
 import { Subway } from './subway';
-import { Executive, Regulatory } from './review';
+import { Executive, TestPaper } from './review';
 import { LocaleContext, useText, type Locale } from './i18n';
 import { Desktop } from './desktop';
 import './style.css';
@@ -21,10 +22,11 @@ const challenges: ComponentType<StageProps>[] = [
   (props: ChallengeProps) => <TimedQuestion {...props} kind="math" />,
   Customs,
   Eggs,
+  ChopstickTable,
   Subway,
   Portrait,
   (props: ChallengeProps) => <ImageChoices {...props} kind="role" />,
-  Regulatory,
+  TestPaper,
   Executive,
 ];
 
@@ -169,7 +171,7 @@ function Game({ locale, setLocale }: { locale: Locale; setLocale: (locale: Local
   }, [state]);
 
   function finish(outcome: Outcome) {
-    ping(outcome.flagged ? 300 : 560);
+    ping(outcomeWeight(outcome) > 0 ? 300 : 560);
     dispatch({ type: 'RECORD', outcome });
   }
 

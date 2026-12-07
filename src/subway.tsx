@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { ChallengeProps } from './game';
 import { useText } from './i18n';
 import { useLatest } from './shared';
-import { GateScene, TicketHand, TrainScene, viewHeight, viewWidth } from './subway-scene';
+import { GateScene, TrainScene, viewHeight, viewWidth } from './subway-scene';
 
 type Reader = 'insert' | 'tap';
 type Trip =
@@ -11,10 +11,10 @@ type Trip =
   | { phase: 'exit'; entry: Reader }
   | { phase: 'cleared'; reader: Reader; flagged: boolean };
 
-const inHand = { x: 336, y: 232 };
+const ticketStart = { x: 336, y: 232 };
 const returned = { x: 176, y: 135 };
 const readers = { tap: { x: 117, y: 134 }, insert: { x: 141, y: 185 } };
-type Point = typeof inHand;
+type Point = typeof ticketStart;
 const pin = ({ x, y }: Point) => ({ left: `${x / viewWidth * 100}%`, top: `${y / viewHeight * 100}%` });
 
 export function Subway({ finish, locked }: ChallengeProps) {
@@ -30,7 +30,7 @@ export function Subway({ finish, locked }: ChallengeProps) {
   useEffect(() => {
     if (trip.phase !== 'boarding' && trip.phase !== 'ride' && trip.phase !== 'cleared') return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration = trip.phase === 'ride' ? (reduced ? 480 : 2200) : (reduced ? 130 : 560);
+    const duration = trip.phase === 'ride' ? (reduced ? 480 : 4700) : (reduced ? 130 : 560);
     const timer = window.setTimeout(() => {
       if (trip.phase === 'boarding') {
         setTrip({ phase: trip.entry === 'insert' ? 'pickup' : 'ride', entry: trip.entry });
@@ -58,7 +58,7 @@ export function Subway({ finish, locked }: ChallengeProps) {
   const cleared = trip.phase === 'cleared';
   const gateOpen = boarding || pickup || cleared;
   const usedReader = trip.phase === 'cleared' ? trip.reader : trip.phase === 'boarding' ? trip.entry : null;
-  const cardPoint = placement?.point ?? (pickup ? returned : usedReader ? readers[usedReader] : inHand);
+  const cardPoint = placement?.point ?? (pickup ? returned : usedReader ? readers[usedReader] : ticketStart);
 
   function useReader(reader: Reader) {
     if (!ready) return;
@@ -81,8 +81,8 @@ export function Subway({ finish, locked }: ChallengeProps) {
     const dx = event.clientX - origin.x;
     const dy = event.clientY - origin.y;
     const point = {
-      x: Math.max(25, Math.min(viewWidth - 25, inHand.x + dx * viewWidth / scene.clientWidth)),
-      y: Math.max(15, Math.min(viewHeight - 15, inHand.y + dy * viewHeight / scene.clientHeight)),
+      x: Math.max(25, Math.min(viewWidth - 25, ticketStart.x + dx * viewWidth / scene.clientWidth)),
+      y: Math.max(15, Math.min(viewHeight - 15, ticketStart.y + dy * viewHeight / scene.clientHeight)),
     };
     const x = frame.left + scene.clientLeft + point.x / viewWidth * scene.clientWidth;
     const y = frame.top + scene.clientTop + point.y / viewHeight * scene.clientHeight;
@@ -138,7 +138,6 @@ export function Subway({ finish, locked }: ChallengeProps) {
             event.currentTarget.setPointerCapture(event.pointerId);
           }}
           onPointerMove={follow} onPointerUp={drop} onLostPointerCapture={() => { drag.current = null; setPlacement(null); }}>
-          {ready && <TicketHand />}
           <span className="metro-fare-card" aria-hidden="true"><b>M</b><span>{t('Single ride')}</span><i /></span>
         </button>
       </>}

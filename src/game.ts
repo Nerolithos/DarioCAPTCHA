@@ -13,14 +13,16 @@ export const stages = [
   ['Numerical screening', 'Solve the following', 'without a calculator.', true],
   ['Customs clearance', 'Move the GPU through', 'the approved corridor.'],
   ['Manual dexterity', 'Move three boiled eggs', 'using the supplied chopsticks.', true],
+  ['Table setting', 'Put the chopsticks', 'on the table.', true],
   ['Transit screening', 'You bought a single-journey subway ticket.', 'How will you use it?', true],
   ['Facial verification', 'Select the image of', 'Liang Wenfeng.', true],
   ['Fidelity screening', 'Assume you’re married.', 'Who would you cheat with?', true],
-  ['Regulatory review', 'Find and stamp', 'the unsigned document.'],
+  ['Paper review', 'Mark the', 'test paper.', true],
   ['Executive approval', 'Your application is under', 'executive review.'],
 ] as const;
 
-export type Outcome = { flagged?: boolean; message: string };
+export type Outcome = { flagged?: boolean; likelihood?: 0 | 0.5 | 1; message: string };
+export const outcomeWeight = (outcome: Outcome) => outcome.likelihood ?? Number(Boolean(outcome.flagged));
 export type ChallengeProps = { finish: (outcome: Outcome) => void; locked: boolean };
 export type Tally = { hits: number; total: number };
 export type GameState =
@@ -46,7 +48,7 @@ export function gameReducer(state: GameState, action: Action): GameState {
     case 'RECORD': {
       if (state.phase !== 'challenge' || state.receipt) return state;
       const tally = stages[state.stage][3]
-        ? { hits: state.tally.hits + Number(Boolean(action.outcome.flagged)), total: state.tally.total + 1 }
+        ? { hits: state.tally.hits + outcomeWeight(action.outcome), total: state.tally.total + 1 }
         : state.tally;
       return { ...state, tally, receipt: action.outcome };
     }

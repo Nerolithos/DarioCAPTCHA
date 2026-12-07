@@ -152,6 +152,7 @@ export function Customs({ finish, locked }: ChallengeProps) {
 const EGG_SLOTS = [{ x: 61, y: 70 }, { x: 106, y: 83 }, { x: 77, y: 109 }];
 const SERVING = { x: 254, y: 89 };
 const EGG_DURATION = 15000;
+const EGG_SURFACE = 124;
 type EggPlacement = { index: number; point: Point };
 type Grip = EggPlacement & {
   pointer: number | null;
@@ -163,6 +164,7 @@ type Grip = EggPlacement & {
 export function Eggs({ finish, locked }: ChallengeProps) {
   const t = useText();
   const [served, setServed] = useState<number[]>([]);
+  const [resting, setResting] = useState(EGG_SLOTS);
   const [held, setHeld] = useState<EggPlacement | null>(null);
   const [slipped, setSlipped] = useState<EggPlacement | null>(null);
   const [deadline, setDeadline] = useState<number | null>(null);
@@ -183,9 +185,9 @@ export function Eggs({ finish, locked }: ChallengeProps) {
   }
   const remaining = useCountdown(deadline, () => complete(servedCount.current));
 
-  function grab(index: number, pointer: number | null, contact = EGG_SLOTS[index]) {
-    if (hold.current || locked || done.current) return false;
-    const point = EGG_SLOTS[index];
+  function grab(index: number, pointer: number | null, contact = resting[index]) {
+    if (hold.current || slipped || locked || done.current) return false;
+    const point = resting[index];
     const now = performance.now();
     hold.current = {
       index, point, pointer, movedAt: now,
@@ -202,19 +204,20 @@ export function Eggs({ finish, locked }: ChallengeProps) {
   function move(next: Point, pointerMove: boolean) {
     const grip = hold.current;
     if (!grip) return;
-    const point = { x: clamp(next.x, 15, 325), y: clamp(next.y, 16, 154) };
+    const point = { x: clamp(next.x, 15, 325), y: clamp(next.y, 16, EGG_SURFACE) };
     const travel = distance(grip.point, point);
     if (!travel) return;
     const now = performance.now();
     const speed = travel / Math.max(8, now - grip.movedAt);
     // A longer carry increases the chance of slipping, with extra risk on quick drags.
-    const extraRisk = pointerMove ? clamp(speed - 0.55, 0, 3) * 0.0012 : 0;
-    grip.slipBudget -= travel * (0.0009 + extraRisk);
+    const extraRisk = pointerMove ? clamp(speed - 0.52, 0, 3) * 0.0016 : 0;
+    grip.slipBudget -= travel * (0.0026 + extraRisk);
     if (grip.slipBudget <= 0) {
       hold.current = null;
       setHeld(null);
+      setResting(current => current.map((rest, index) => index === grip.index ? { x: point.x, y: EGG_SURFACE } : rest));
       setSlipped({ index: grip.index, point });
-      setNote('Grip slipped. Move a little slower.');
+      setNote('Grip slipped. Pick the egg up where it landed.');
       return;
     }
     grip.point = point;
@@ -229,6 +232,15 @@ export function Eggs({ finish, locked }: ChallengeProps) {
     move({ x: pointer.x + grip.offset.x, y: pointer.y + grip.offset.y }, true);
   }
 
+  function serve(index: number, keyboard = false) {
+    const count = servedCount.current + 1;
+    servedCount.current = count;
+    setServed(current => [...current, index]);
+    setNote(t('{count}/3 eggs transferred.', { count }));
+    if (count === 3) complete(count);
+    else if (keyboard) board.current?.querySelector<HTMLButtonElement>(`button[data-egg]:not([data-egg="${index}"])`)?.focus();
+  }
+
   function drop() {
     const grip = hold.current;
     if (!grip) return;
@@ -236,21 +248,18 @@ export function Eggs({ finish, locked }: ChallengeProps) {
     setHeld(null);
     if (deadline !== null && performance.now() >= deadline) {
       complete(servedCount.current);
-      return;
+    } else if (distance(grip.point, SERVING) <= 49) {
+      serve(grip.index, grip.pointer === null);
+    } else {
+      setResting(current => current.map((rest, index) => index === grip.index ? grip.point : rest));
+      setNote('Egg set down outside the target bowl.');
     }
-    if (distance(grip.point, SERVING) > 49) {
-      setNote('Egg returned to the starting bowl.');
-      return;
-    }
-    const count = servedCount.current + 1;
-    servedCount.current = count;
-    setServed(current => [...current, grip.index]);
-    setNote(t('{count}/3 eggs transferred.', { count }));
-    if (count === 3) complete(count);
-    else if (grip.pointer === null) {
-      const next = board.current?.querySelector<HTMLButtonElement>(`button[data-egg]:not([data-egg="${grip.index}"])`);
-      next?.focus();
-    }
+  }
+
+  function land(index: number) {
+    if (slipped?.index !== index) return;
+    setSlipped(null);
+    if (!done.current && distance(resting[index], SERVING) <= 49) serve(index);
   }
 
   return <>
@@ -260,17 +269,16 @@ export function Eggs({ finish, locked }: ChallengeProps) {
       <span className="bowl-label mono" style={position({ x: 82, y: 151 })}>{t('BOWL A')}</span>
       <span className="bowl-label mono" style={position({ x: 254, y: 151 })}>{t('BOWL B')}</span>
       {served.map((index, order) => <span className="egg placed-egg" key={index} style={position({ x: 226 + order * 25, y: 86 + (order === 1 ? 16 : -4) })} aria-hidden="true" />)}
-      {EGG_SLOTS.map((point, index) => served.includes(index) ? null :
+      {resting.map((point, index) => served.includes(index) ? null :
         <button key={index} data-egg={index}
           className={`egg ${held?.index === index ? 'held' : ''} ${slipped?.index === index ? 'slipped' : ''}`}
           style={{
             ...position(held?.index === index ? held.point : point),
             ...(slipped?.index === index ? {
-              '--slip-x': position(slipped.point).left,
               '--slip-y': position(slipped.point).top,
             } : {}),
           } as CSSProperties}
-          onAnimationEnd={() => setSlipped(current => current?.index === index ? null : current)}
+          onAnimationEnd={() => land(index)}
           aria-label={t('Egg {number}. Press space to pick up or drop. Use arrow keys to move.', { number: index + 1 })} disabled={locked}
           onPointerDown={event => {
             if (event.button !== 0 || !board.current || !grab(index, event.pointerId, coordinates(event, board.current))) return;
@@ -305,7 +313,7 @@ export function Eggs({ finish, locked }: ChallengeProps) {
     <p className="hint">{t('Drag slowly. Keyboard: Space to grip or drop, arrows to move.')}</p>
     <div className="challenge-actions">
       <div className="message" role="status">{note && t(note)}</div>
-      <button className="secondary" disabled={locked} onClick={() => complete(servedCount.current)}>{t('Submit sample')}</button>
+      <button className="secondary" disabled={locked || Boolean(slipped)} onClick={() => complete(servedCount.current)}>{t('Submit sample')}</button>
     </div>
   </>;
 }
